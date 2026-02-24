@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const players = [
+  "Messi - Forward - 25 - 15 - 34",
+  "Ronaldo - Forward - 30 - 10 - 38",
+  "Neymar - Forward - 18 - 20 - 32",
+  "De Bruyne - Midfielder - 8 - 25 - 35",
+  "Kante - Midfielder - 2 - 5 - 36",
+  "Van Dijk - Defender - 5 - 3 - 33",
+  "Alisson - Goalkeeper - 0 - 1 - 37",
+];
+
+function reportByPosition(players, minGoals) {
+  return players
+    .map(p => {
+      const [name, position, goals, assists, matches] = p.split(" - ");
+      return {
+        name,
+        position,
+        goals: Number(goals),
+        assists: Number(assists),
+        matches: Number(matches),
+      };
+    })
+    .filter(p => p.goals >= minGoals)
+    .reduce((acc, p) => {
+      if (!acc[p.position]) {
+        acc[p.position] = {
+          count: 0,
+          totalGoals: 0,
+          totalAssists: 0,
+          totalMatches: 0,
+          avgPerformance: 0,
+        };
+      }
+
+      acc[p.position].count += 1;
+      acc[p.position].totalGoals += p.goals;
+      acc[p.position].totalAssists += p.assists;
+      acc[p.position].totalMatches += p.matches;
+
+      return acc;
+    }, {});
+}
+
+function formatReport(report) {
+  Object.keys(report).forEach(pos => {
+    const group = report[pos];
+    const avg =
+      (group.totalGoals + group.totalAssists) / group.totalMatches;
+
+    group.avgPerformance = Number(avg.toFixed(2));
+  });
+  return report;
+}
+
+const result = formatReport(reportByPosition(players, 5));
+console.log(result);
+    </script>
+</body>
+</html>
